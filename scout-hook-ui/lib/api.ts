@@ -238,12 +238,23 @@ async function get<T>(path: string): Promise<T> {
 /* ─── Public API ───────────────────────────────────────────────────────── */
 
 export async function scrapeVideos(query: string, days: DayFilter): Promise<VideoResult[]> {
-  const json = await post<{ success: true; data: RawScrapeRow[] }>(
-    '/functions/v1/tiktok-scraper',
-    { query, days },
-  );
+  const res = await fetch('/api/scrape', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, days }),
+  });
 
-  return (json.data ?? []).map(mapScrapeToVideoResult);
+  const json = await res.json();
+
+  if (!res.ok || json.success === false) {
+    throw new ApiError(
+      json.error?.message ?? `Scrape failed (${res.status})`,
+      json.error?.code ?? 'UNKNOWN',
+      res.status,
+    );
+  }
+
+  return ((json as { data: RawScrapeRow[] }).data ?? []).map(mapScrapeToVideoResult);
 }
 
 export async function analyzeVideo(video: VideoResult): Promise<VideoAnalysis> {

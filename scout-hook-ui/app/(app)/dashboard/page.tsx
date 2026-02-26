@@ -11,15 +11,12 @@ import ResultCard from '@/app/components/ResultCard';
 import DashboardOverview from '@/app/components/DashboardOverview';
 import AnalysisModal from '@/app/components/AnalysisModal';
 import {
-  MOCK_RESULTS,
-  MOCK_STATS,
   MOCK_ANALYSIS,
   MOCK_OVERVIEW_STATS,
   MOCK_RECENT_ACTIVITY,
   TRENDING_NICHES,
 } from '@/lib/mock-data';
-import { isBackendConfigured } from '@/lib/config';
-import { scrapeVideos, analyzeVideo as analyzeVideoApi, computeStats, ApiError } from '@/lib/api';
+import { scrapeVideos, computeStats, ApiError } from '@/lib/api';
 import type { DayFilter, VideoResult, VideoAnalysis, DashboardStats } from '@/types';
 
 const VALID_DAYS: DayFilter[] = [7, 14, 30, 90];
@@ -57,16 +54,9 @@ function DashboardInner() {
     lastSearchRef.current = { query, days };
 
     try {
-      if (isBackendConfigured()) {
-        const videos = await scrapeVideos(query, days);
-        setResults(videos);
-        setStats(computeStats(videos));
-      } else {
-        // Mock data fallback when backend is not configured
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        setResults(MOCK_RESULTS);
-        setStats(MOCK_STATS);
-      }
+      const videos = await scrapeVideos(query, days);
+      setResults(videos);
+      setStats(computeStats(videos));
     } catch (err) {
       const message = err instanceof ApiError ? err.message : 'Something went wrong. Please try again.';
       setSearchError(message);
@@ -118,16 +108,11 @@ function DashboardInner() {
     setAnalysisError(null);
 
     try {
-      if (isBackendConfigured()) {
-        const result = await analyzeVideoApi(video);
-        setAnalysis(result);
-      } else {
-        // Mock data fallback
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        setAnalysis(MOCK_ANALYSIS);
-      }
+      // Analysis uses mock data until Gemini AI is wired up
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setAnalysis(MOCK_ANALYSIS);
     } catch (err) {
-      const message = err instanceof ApiError ? err.message : 'Failed to analyze video. Please try again.';
+      const message = err instanceof Error ? err.message : 'Failed to analyze video. Please try again.';
       setAnalysisError(message);
     } finally {
       setIsAnalyzing(false);
