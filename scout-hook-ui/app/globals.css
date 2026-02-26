@@ -1,0 +1,138 @@
+/* app/globals.css */
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Count-up entrance */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-up { animation: countUp 0.55s ease-out forwards; }
+
+/* Virality glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(255,45,120,0.45); }
+  50%       { box-shadow: 0 0 20px rgba(255,45,120,0.95); }
+}
+.glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+
+/* Modal animations */
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modalPanelIn {
+  from { opacity: 0; transform: scale(0.94) translateY(14px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-backdrop { animation: modalBackdropIn 0.2s ease-out forwards; }
+.modal-panel    { animation: modalPanelIn 0.25s ease-out forwards; }
+
+/* Sidebar transition */
+.sidebar-transition { transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ─── Glass card ─────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(24, 24, 27, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Gradient border (pink → purple) ────────────────────────────────────── */
+.gradient-border {
+  position: relative;
+  border: none;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #ec4899, #a855f7);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Glow on focus (pink primary) ───────────────────────────────────────── */
+.glow-primary {
+  box-shadow:
+    0 0 0 2px rgba(236, 72, 153, 0.25),
+    0 0 20px rgba(236, 72, 153, 0.15),
+    0 0 40px rgba(168, 85, 247, 0.08);
+}
+
+/* ─── Strong glow (CTA banner) ───────────────────────────────────────────── */
+.glow-primary-strong {
+  box-shadow:
+    0 0 0 1px rgba(236, 72, 153, 0.3),
+    0 0 30px rgba(236, 72, 153, 0.25),
+    0 0 80px rgba(168, 85, 247, 0.15),
+    0 0 120px rgba(236, 72, 153, 0.08);
+}
+
+/* ─── Dot-grid background ────────────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Text gradient (pink → purple) ──────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #ec4899, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Fade-in-up entrance animation ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
